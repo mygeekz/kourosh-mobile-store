@@ -6,11 +6,12 @@ import sqlite3 from 'sqlite3';
 import { createHash } from 'node:crypto';
 import { DB_PATH, getDbInstance } from './database';
 import { computeNextBackupRun } from '../utils/backupSchedule';
+import { resolveRuntimeDataPath } from './runtimeDataPath';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export const BACKUP_DIR = path.join(__dirname, 'backups');
+export const BACKUP_DIR = resolveRuntimeDataPath('backups', path.join(__dirname, 'backups'));
 export const DB_FILE = DB_PATH;
 
 export type BackupListItem = {
