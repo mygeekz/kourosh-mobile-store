@@ -1,6 +1,7 @@
 import type sqlite3 from "sqlite3";
 import { dirname, join, resolve } from "path";
 import { fileURLToPath } from "url";
+import { resolveRuntimeDataPath } from "../runtimeDataPath";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -11,12 +12,10 @@ const isolatedTestDbPath =
     ? String(process.env.KOUROSH_TEST_DB_PATH || "").trim()
     : "";
 
-// Production and normal development always keep the historical database path.
-// Tests may opt into an explicit copied database so schema/seed initialization
-// can never mutate the store database by accident.
+// Tests can opt into a copied database independently of the hosted data path.
 export const DB_PATH = isolatedTestDbPath
   ? resolve(isolatedTestDbPath)
-  : defaultDbPath;
+  : resolveRuntimeDataPath("kourosh_inventory.db", defaultDbPath);
 
 let activeDb: sqlite3.Database | null = null;
 let cachedDbInstance: sqlite3.Database | null = null;
