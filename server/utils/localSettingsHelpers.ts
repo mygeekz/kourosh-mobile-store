@@ -5,12 +5,13 @@ import os from "os";
 import { execFile } from "child_process";
 import { promisify } from "util";
 import { X509Certificate } from "crypto";
+import { resolveRuntimeDataPath } from "../runtimeDataPath";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-export const uploadsDir = join(__dirname, "..", "..", "uploads");
-export const privateUploadsDir = join(__dirname, "..", "..", "private_uploads");
+export const uploadsDir = resolveRuntimeDataPath("uploads", join(__dirname, "..", "..", "uploads"));
+export const privateUploadsDir = resolveRuntimeDataPath("private_uploads", join(__dirname, "..", "..", "private_uploads"));
 export const localCertDir = join(__dirname, "..", "..", "certs");
 const localCurrentKeyPath = join(localCertDir, "current-key.pem");
 const localCurrentCertPath = join(localCertDir, "current-cert.pem");
